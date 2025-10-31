@@ -8,332 +8,408 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Playfair Display', serif;
+            font-family: 'EB Garamond', serif;
+            letter-spacing: 0.02em;
+            background-color: #f5f1e8;
         }
         .font-whimsical {
             font-family: 'Cinzel', serif;
+            letter-spacing: 0.08em;
         }
-        .font-handwriting {
-            font-family: 'Caveat', cursive;
+        .font-elegant {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.03em;
+        }
+        .vintage-sepia {
+            filter: sepia(15%) contrast(1.1) brightness(0.95);
+        }
+        .vintage-border {
+            border: 3px double #2c5f5f;
+            box-shadow: inset 0 0 0 2px #f5f1e8, 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .old-paper {
+            background: linear-gradient(to bottom, #faf8f3 0%, #f5f1e8 100%);
         }
         .animate-float {
             animation: float 6s ease-in-out infinite;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        .animate-spin-slow {
-            animation: spin 20s linear infinite;
+            50% { transform: translateY(-15px); }
         }
         .card-hover {
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .card-hover:hover {
-            transform: translateY(-10px) rotate(2deg);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
-        .bg-pattern {
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        .luxury-shadow {
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.3);
+        }
+        .luxury-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-shadow-luxury {
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+        .image-overlay {
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .vintage-blue {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f5f 50%, #3d7a7a 100%);
+        }
+        .vintage-green {
+            background: linear-gradient(135deg, #4a6741 0%, #5a7a52 100%);
+        }
+        .text-vintage-blue {
+            color: #1e3a5f;
+        }
+        .text-vintage-green {
+            color: #4a6741;
+        }
+        .text-teal {
+            color: #2c5f5f;
+        }
+        .logo-shield {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%);
+            border: 4px double rgba(255,255,255,0.4);
+            position: relative;
+        }
+        .logo-shield::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: linear-gradient(135deg, rgba(44, 95, 95, 0.3), rgba(30, 58, 95, 0.3));
+            z-index: -1;
+        }
+        .logo-badge {
+
+        }
+        .logo-badge::after {
+        }
+        .logo-ornate {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(245,241,232,0.9) 100%);
+            border: 4px double rgba(44, 95, 95, 0.6);
+            border-radius: 25px;
+            box-shadow: 
+                inset 0 0 0 2px rgba(44, 95, 95, 0.2),
+                0 0 0 4px rgba(30, 58, 95, 0.15),
+                0 10px 40px rgba(0,0,0,0.2);
+        }
+        .logo-ornate::before,
+        .logo-ornate::after {
+            content: '✦';
+            position: absolute;
+            color: rgba(44, 95, 95, 0.7);
+            font-size: 1.8rem;
+            top: -15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo-ornate::before {
+            left: 30px;
+        }
+        .logo-ornate::after {
+            right: 30px;
+        }
+        .logo-vintage-frame {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+            border: 5px double rgba(255,255,255,0.5);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 
+                inset 0 0 0 3px rgba(44, 95, 95, 0.3),
+                0 0 0 5px rgba(30, 58, 95, 0.2),
+                0 15px 50px rgba(0,0,0,0.4);
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 bg-pattern min-h-screen">
+<body class="old-paper smooth-scroll">
     
     <!-- Header / Hero Section -->
-    <header class="relative overflow-hidden">
-        <!-- Hero Background Video/Image -->
+    <header class="relative overflow-hidden h-screen flex items-center justify-center">
+        <!-- Hero Background Image -->
         <div class="absolute inset-0 z-0">
-            <div class="w-full h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-indigo-900 opacity-90"></div>
-            <!-- Placeholder for AI-generated hero video/image -->
-            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920&q=80" 
-                 alt="Wonderland Coffee Shop" 
-                 class="w-full h-screen object-cover opacity-30">
+            <div class="w-full h-full vintage-blue"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-teal-900/60 via-teal-800/50 to-blue-900/70"></div>
         </div>
         
         <!-- Navigation -->
-        <nav class="relative z-10 flex justify-between items-center p-6 md:p-8">
-            <div class="font-whimsical text-2xl md:text-3xl font-bold text-white drop-shadow-lg">
+        <nav class="absolute top-0 left-0 right-0 z-20 flex justify-between items-center px-8 py-6 md:px-12 md:py-8">
+            <div class="font-whimsical text-xl md:text-2xl font-semibold text-white text-shadow-luxury">
                 Wonderland Brew
             </div>
-            <div class="hidden md:flex space-x-6 text-white">
-                <a href="#menu" class="hover:text-yellow-300 transition">Menu</a>
-                <a href="#about" class="hover:text-yellow-300 transition">About</a>
-                <a href="#workflow" class="hover:text-yellow-300 transition">Our Story</a>
-                <a href="#visit" class="hover:text-yellow-300 transition">Visit</a>
+            <div class="hidden md:flex space-x-8 text-white text-sm tracking-wider">
+                <a href="#menu" class="hover:text-emerald-300 transition-colors duration-300">Menu</a>
+                <a href="#about" class="hover:text-emerald-300 transition-colors duration-300">About</a>
+                <a href="#workflow" class="hover:text-emerald-300 transition-colors duration-300">Story</a>
+                <a href="#visit" class="hover:text-emerald-300 transition-colors duration-300">Visit</a>
             </div>
         </nav>
 
         <!-- Hero Content -->
-        <div class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] px-4 text-center">
-            <div class="animate-float mb-6">
-                <!-- Placeholder for AI-generated logo -->
-                <div class="w-32 h-32 md:w-40 md:h-40 mx-auto bg-white rounded-full shadow-2xl flex items-center justify-center mb-6">
-                    <span class="text-6xl">☕</span>
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <div class="animate-float mb-8">
+                <div class="aspect-square w-32 sm:w-40 md:w-48 lg:w-52 mx-auto logo-badge flex items-center justify-center mb-6 p-4 sm:p-5 backdrop-blur-sm">
+                    <img src="logo.png" alt="Wonderland Brew Logo" class="w-[85%] h-[85%] object-contain vintage-sepia z-10 relative transform hover:scale-105 transition-transform duration-300">
                 </div>
             </div>
-            <h1 class="font-whimsical text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 drop-shadow-2xl">
+            <h1 class="font-whimsical text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-shadow-luxury tracking-tight">
                 Wonderland Brew
             </h1>
-            <p class="font-handwriting text-2xl md:text-3xl lg:text-4xl text-yellow-200 mb-8 drop-shadow-lg">
-                "Curiouser & Curiouser Coffee"
+            <p class="font-elegant text-2xl md:text-3xl text-emerald-200 mb-10 tracking-wide">
+                Curiouser & Curiouser Coffee
             </p>
-            <p class="text-xl md:text-2xl text-white mb-10 max-w-2xl drop-shadow-lg">
-                Fall down the rabbit hole into a world where coffee meets wonder, 
-                and every cup tells a magical story.
+            <p class="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Fall down the rabbit hole into a world where coffee meets wonder
             </p>
-            <a href="#menu" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-full text-xl font-bold shadow-2xl hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300">
-                Begin Your Adventure →
+            <a href="#menu" class="inline-block bg-teal-700/80 backdrop-blur-md text-white px-10 py-4 rounded-full text-lg font-semibold vintage-border hover:bg-teal-600/90 transition-all duration-300 tracking-wider border-teal-400">
+                Begin Your Adventure
             </a>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="relative z-10">
+    <main>
         
-        <!-- Gallery Section - AI Generated Media -->
-        <section id="menu" class="py-20 px-4 md:px-8">
+        <!-- Gallery Section - Menu -->
+        <section id="menu" class="py-24 md:py-32 px-6 md:px-12">
             <div class="max-w-7xl mx-auto">
-                <h2 class="font-whimsical text-4xl md:text-5xl text-center mb-4 text-purple-900">
-                    Our Curious Creations
-                </h2>
-                <p class="text-center text-xl text-gray-700 mb-12 font-handwriting">
-                    Each brew is a journey through Wonderland
-                </p>
+                <div class="text-center mb-16">
+                    <h2 class="font-whimsical text-4xl md:text-5xl text-vintage-blue mb-4 tracking-tight">
+                        Our Curious Creations
+                    </h2>
+                    <p class="font-elegant text-xl text-teal max-w-2xl mx-auto">
+                        Each brew is a journey through Wonderland
+                    </p>
+                </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
                     <!-- Coffee Card 1 -->
-                    <div class="card-hover bg-white rounded-2xl p-6 shadow-xl">
-                        <!-- Placeholder for AI-generated product image -->
-                        <div class="w-full h-64 bg-gradient-to-br from-purple-200 to-pink-200 rounded-xl mb-4 flex items-center justify-center">
-                            <span class="text-6xl">🫖</span>
+                    <div class="card-hover bg-white rounded-lg overflow-hidden vintage-border border-2 border-teal-300">
+                        <div class="w-full h-72 overflow-hidden">
+                            <img src="food.png" 
+                                 alt="Mad Hatter's Blend" 
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 vintage-sepia">
                         </div>
-                        <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Mad Hatter's Blend</h3>
-                        <p class="text-gray-600 mb-4">A whimsical mix of notes that'll make you feel ten feet tall!</p>
-                        <p class="font-bold text-purple-700 text-xl">$8.99</p>
+                        <div class="p-8 bg-gradient-to-b from-white to-teal-50/30">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">Mad Hatter's Blend</h3>
+                            <p class="text-gray-700 mb-6 leading-relaxed">A whimsical mix that'll make you feel ten feet tall</p>
+                            <p class="font-elegant text-2xl text-teal font-semibold">$8.99</p>
+                        </div>
                     </div>
                     
                     <!-- Coffee Card 2 -->
-                    <div class="card-hover bg-white rounded-2xl p-6 shadow-xl">
-                        <div class="w-full h-64 bg-gradient-to-br from-blue-200 to-indigo-200 rounded-xl mb-4 flex items-center justify-center">
-                            <span class="text-6xl">🐰</span>
+                    <div class="card-hover bg-white rounded-lg overflow-hidden vintage-border border-2 border-teal-300">
+                        <div class="w-full h-72 overflow-hidden">
+                            <img src="tea.png" 
+                                 alt="White Rabbit Expresso" 
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 vintage-sepia">
                         </div>
-                        <h3 class="font-whimsical text-2xl text-purple-900 mb-2">White Rabbit Expresso</h3>
-                        <p class="text-gray-600 mb-4">Hurry! The perfect blend for those running late!</p>
-                        <p class="font-bold text-purple-700 text-xl">$7.99</p>
+                        <div class="p-8 bg-gradient-to-b from-white to-teal-50/30">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">White Rabbit Expresso</h3>
+                            <p class="text-gray-700 mb-6 leading-relaxed">The perfect blend for those running late</p>
+                            <p class="font-elegant text-2xl text-teal font-semibold">$7.99</p>
+                        </div>
                     </div>
                     
                     <!-- Coffee Card 3 -->
-                    <div class="card-hover bg-white rounded-2xl p-6 shadow-xl">
-                        <div class="w-full h-64 bg-gradient-to-br from-pink-200 to-rose-200 rounded-xl mb-4 flex items-center justify-center">
-                            <span class="text-6xl">🌹</span>
+                    <div class="card-hover bg-white rounded-lg overflow-hidden vintage-border border-2 border-teal-300">
+                        <div class="w-full h-72 overflow-hidden">
+                            <img src="tshirt.png" 
+                                 alt="Queen of Hearts Latte" 
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 vintage-sepia">
                         </div>
-                        <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Queen of Hearts Latte</h3>
-                        <p class="text-gray-600 mb-4">A royal blend fit for the Queen herself!</p>
-                        <p class="font-bold text-purple-700 text-xl">$9.99</p>
+                        <div class="p-8 bg-gradient-to-b from-white to-teal-50/30">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">Queen of Hearts Latte</h3>
+                            <p class="text-gray-700 mb-6 leading-relaxed">A royal blend fit for the Queen herself</p>
+                            <p class="font-elegant text-2xl text-teal font-semibold">$9.99</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Interactive Slider Section -->
-        <section class="py-20 px-4 md:px-8 bg-white/50">
+        <section class="py-24 md:py-32 px-6 md:px-12 bg-gradient-to-br from-teal-50/50 to-blue-50/50">
             <div class="max-w-6xl mx-auto">
-                <h2 class="font-whimsical text-4xl md:text-5xl text-center mb-12 text-purple-900">
-                    The Wonderland Experience
-                </h2>
+                <div class="text-center mb-16">
+                    <h2 class="font-whimsical text-4xl md:text-5xl text-vintage-blue mb-4 tracking-tight">
+                        The Wonderland Experience
+                    </h2>
+                </div>
                 
-                <div class="relative overflow-hidden rounded-2xl shadow-2xl" id="experience-slider">
-                    <div class="flex transition-transform duration-500 ease-in-out" id="slider">
+                <div class="relative overflow-hidden rounded-xl vintage-border border-2 border-teal-300" id="experience-slider">
+                    <div class="flex transition-transform duration-700 ease-in-out" id="slider">
                         <!-- Slide 1 -->
-                        <div class="min-w-full relative">
-                            <!-- Placeholder for AI-generated image -->
-                            <div class="w-full h-96 bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center">
-                                <span class="text-8xl text-white">🎩</span>
-                            </div>
-                            <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white p-6">
-                                <h3 class="font-whimsical text-3xl mb-2">The Mad Tea Party</h3>
-                                <p class="text-lg">Join us for our weekly whimsical tea party experience!</p>
+                        <div class="min-w-full relative h-[500px] md:h-[600px]">
+                            <img src="tea.png" 
+                                 alt="Mad Tea Party" 
+                                 class="w-full h-full object-cover vintage-sepia">
+                            <div class="absolute inset-0 bg-gradient-to-t from-teal-900/80 via-teal-800/40 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-10 md:p-12 text-white">
+                                <h3 class="font-whimsical text-3xl md:text-4xl mb-3">The Mad Tea Party</h3>
+                                <p class="text-lg md:text-xl text-white/90">Join us for our weekly whimsical tea party experience</p>
                             </div>
                         </div>
                         
                         <!-- Slide 2 -->
-                        <div class="min-w-full relative">
-                            <div class="w-full h-96 bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-center">
-                                <span class="text-8xl text-white">♠️</span>
-                            </div>
-                            <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white p-6">
-                                <h3 class="font-whimsical text-3xl mb-2">Curiouser & Curiouser</h3>
-                                <p class="text-lg">Every corner holds a new discovery and magical moment.</p>
+                        <div class="min-w-full relative h-[500px] md:h-[600px]">
+                            <img src="food.png" 
+                                 alt="Wonderland Interior" 
+                                 class="w-full h-full object-cover vintage-sepia">
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 via-blue-800/40 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-10 md:p-12 text-white">
+                                <h3 class="font-whimsical text-3xl md:text-4xl mb-3">Curiouser & Curiouser</h3>
+                                <p class="text-lg md:text-xl text-white/90">Every corner holds a new discovery and magical moment</p>
                             </div>
                         </div>
                         
                         <!-- Slide 3 -->
-                        <div class="min-w-full relative">
-                            <div class="w-full h-96 bg-gradient-to-r from-pink-600 to-rose-600 flex items-center justify-center">
-                                <span class="text-8xl text-white">🃏</span>
-                            </div>
-                            <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white p-6">
-                                <h3 class="font-whimsical text-3xl mb-2">A Wonderland Wonder</h3>
-                                <p class="text-lg">Step into a world where coffee meets pure imagination.</p>
+                        <div class="min-w-full relative h-[500px] md:h-[600px]">
+                            <img src="tshirt.png" 
+                                 alt="Coffee Experience" 
+                                 class="w-full h-full object-cover vintage-sepia">
+                            <div class="absolute inset-0 bg-gradient-to-t from-teal-900/80 via-teal-800/40 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-10 md:p-12 text-white">
+                                <h3 class="font-whimsical text-3xl md:text-4xl mb-3">A Wonderland Wonder</h3>
+                                <p class="text-lg md:text-xl text-white/90">Step into a world where coffee meets pure imagination</p>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Slider Controls -->
-                    <button id="prev-btn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-purple-900 p-3 rounded-full shadow-lg transition">
-                        ←
+                    <button id="prev-btn" class="absolute left-6 top-1/2 -translate-y-1/2 bg-teal-700/90 hover:bg-teal-600 text-white p-4 rounded-full shadow-xl transition-all duration-300 z-10 border-2 border-teal-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
                     </button>
-                    <button id="next-btn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-purple-900 p-3 rounded-full shadow-lg transition">
-                        →
+                    <button id="next-btn" class="absolute right-6 top-1/2 -translate-y-1/2 bg-teal-700/90 hover:bg-teal-600 text-white p-4 rounded-full shadow-xl transition-all duration-300 z-10 border-2 border-teal-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="py-20 px-4 md:px-8">
+        <section id="about" class="py-24 md:py-32 px-6 md:px-12">
             <div class="max-w-4xl mx-auto">
-                <h2 class="font-whimsical text-4xl md:text-5xl text-center mb-8 text-purple-900">
-                    Welcome to Wonderland
-                </h2>
-                <div class="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
-                    <p class="text-lg md:text-xl text-gray-700 mb-6 leading-relaxed">
-                        Wonderland Brew isn't just a coffee shop—it's a portal to a world of whimsy and wonder. 
-                        Inspired by Lewis Carroll's timeless tale, we've created a space where every sip transports 
-                        you deeper into the rabbit hole.
-                    </p>
-                    <p class="text-lg md:text-xl text-gray-700 mb-6 leading-relaxed">
-                        Our baristas, affectionately known as "Wonderland Guides," craft each beverage with the 
-                        same care and curiosity that Alice showed on her adventures. From our Mad Hatter's Blend 
-                        to our White Rabbit Expresso, every drink tells a story.
-                    </p>
-                    <p class="text-lg md:text-xl text-gray-700 leading-relaxed font-handwriting text-2xl text-purple-700">
-                        "We're all mad here. Welcome to the madness."
-                    </p>
+                <div class="text-center mb-16">
+                    <h2 class="font-whimsical text-4xl md:text-5xl text-vintage-blue mb-4 tracking-tight">
+                        Welcome to Wonderland
+                    </h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="flex justify-center">
+                        <div class="logo-ornate w-80 h-80 md:w-96 md:h-96 flex items-center justify-center p-10 bg-gradient-to-br from-white via-teal-50/30 to-blue-50/30">
+                            <img src="logo.png" 
+                                 alt="Wonderland Brew Logo" 
+                                 class="w-full h-full object-contain vintage-sepia z-10 relative">
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-lg md:text-xl text-gray-800 mb-6 leading-relaxed">
+                            Wonderland Brew isn't just a coffee shop—it's a portal to a world of whimsy and wonder. 
+                            Inspired by Lewis Carroll's timeless tale, we've created a space where every sip transports 
+                            you deeper into the rabbit hole.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-800 leading-relaxed">
+                            Our baristas, affectionately known as "Wonderland Guides," craft each beverage with care 
+                            and curiosity. Every drink tells a story.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- AI Workflow Section -->
-        <section id="workflow" class="py-20 px-4 md:px-8 bg-gradient-to-br from-purple-100 to-pink-100">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="font-whimsical text-4xl md:text-5xl text-center mb-4 text-purple-900">
-                    How AI Brought Wonderland to Life
-                </h2>
-                <p class="text-center text-xl text-gray-700 mb-12 font-handwriting">
-                    A curious collaboration between imagination and artificial intelligence
-                </p>
+        <section id="workflow" class="py-24 md:py-32 px-6 md:px-12 bg-gradient-to-br from-teal-50/60 via-blue-50/50 to-emerald-50/40">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-whimsical text-4xl md:text-5xl text-vintage-blue mb-4 tracking-tight">
+                        How Wonderland Brew Came to Life
+                    </h2>
+                    <p class="font-elegant text-xl text-teal max-w-2xl mx-auto">
+                        A curious blend of imagination, craftsmanship, and coffee magic
+                    </p>
+                </div>
                 
-                <div class="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
-                    <p class="text-lg text-gray-700 mb-8 leading-relaxed">
-                        Wonderland Brew was conceived and designed entirely with AI tools, creating a cohesive 
-                        brand experience that captures the whimsical essence of Alice's adventures. Here's how 
-                        artificial intelligence contributed to bringing this magical coffee shop to life:
+                <div class="bg-white rounded-xl p-10 md:p-14 vintage-border border-2 border-teal-300">
+                    <p class="text-lg text-gray-800 mb-12 leading-relaxed text-center max-w-3xl mx-auto">
+                        WonderlaWonderland Brew isn’t just a café — it’s a portal into a dreamlike world where curiosity meets comfort. Inspired by the whimsy of Alice in Wonderland, every detail invites you to pause, explore, and sip something extraordinary.
                     </p>
                     
-                    <div class="space-y-6">
+                    <div class="space-y-8">
                         <!-- Workflow Item 1 -->
-                        <div class="border-l-4 border-purple-600 pl-6">
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Brand Identity & Concept</h3>
-                            <p class="text-gray-700 mb-2">
-                                <strong>AI Tools:</strong> ChatGPT, DALL·E 3, Midjourney
-                            </p>
-                            <p class="text-gray-600">
-                                AI helped develop the "Wonderland Brew" name, tagline ("Curiouser & Curiouser Coffee"), 
-                                and brand personality. Generated initial logo concepts, color palettes (purple, pink, 
-                                indigo), and visual style guidelines that perfectly captured the whimsical Wonderland aesthetic.
+                        <div class="border-l-4 border-teal-600 pl-8">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">Brand Identity & Concept</h3>
+                            <p class="text-gray-700 mb-2"><strong class="text-vintage-blue">A celebration of wonder, sustainability, and storytelling.</strong></p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Our brand blends the surreal and the familiar — cozy wooden textures, pastel tones, and playful design accents that hint at the unexpected. The name “Wonderland Brew” captures our belief that a cup of coffee can be more than a drink — it can be an experience that awakens imagination.
                             </p>
                         </div>
                         
                         <!-- Workflow Item 2 -->
-                        <div class="border-l-4 border-pink-600 pl-6">
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Visual Assets & Media</h3>
-                            <p class="text-gray-700 mb-2">
-                                <strong>AI Tools:</strong> DALL·E 3, Midjourney, Stable Diffusion, Pika Labs
-                            </p>
-                            <p class="text-gray-600">
-                                Generated hero images featuring Wonderland-themed coffee shop interiors, product mockups 
-                                for menu items (tea cups, coffee bags with Wonderland characters), and promotional video 
-                                concepts. Each visual maintains brand consistency with whimsical, dreamlike aesthetics 
-                                featuring playing cards, teapots, rabbits, and magical elements.
+                        <div class="border-l-4 border-emerald-600 pl-8">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">Visual Experience & Atmosphere</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Step inside and you’ll find yourself surrounded by soft golden light, hand-drawn illustrations, and mushroom-shaped lamps that bring a fairytale glow to each table. Our baristas are storytellers, and every cup — from the “Drink Me” latte to the “Mad Hatter” cold brew — tells a piece of Wonderland’s story.
                             </p>
                         </div>
                         
                         <!-- Workflow Item 3 -->
-                        <div class="border-l-4 border-indigo-600 pl-6">
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Web Design & Layout</h3>
-                            <p class="text-gray-700 mb-2">
-                                <strong>AI Tools:</strong> ChatGPT, Claude, GitHub Copilot
+                        <div class="border-l-4 border-blue-600 pl-8">
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-3">Design & Space</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                The café layout invites curiosity: winding corners, cozy reading nooks, and a central brew bar that feels like the heart of the story. Every element — the mugs, the menus, the music — works together to create a whimsical yet relaxing atmosphere where creativity feels at home.
                             </p>
-                            <p class="text-gray-600">
-                                AI assisted in structuring the website layout, suggesting interactive elements (like the 
-                                experience slider), responsive design patterns, and creating the HTML/Tailwind CSS code. 
-                                Ensured the design feels cohesive with floating animations, whimsical typography, and 
-                                color gradients that evoke Wonderland's magical atmosphere.
-                            </p>
-                        </div>
-                        
-                        <!-- Workflow Item 4 -->
-                        <div class="border-l-4 border-rose-600 pl-6">
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-2">Content & Copywriting</h3>
-                            <p class="text-gray-700 mb-2">
-                                <strong>AI Tools:</strong> ChatGPT, Claude
-                            </p>
-                            <p class="text-gray-600">
-                                Crafted product descriptions, brand story, and marketing copy that weaves Wonderland 
-                                references naturally. Generated menu item names that playfully reference characters and 
-                                themes from Alice's adventures while maintaining a professional, inviting tone.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-10 p-6 bg-purple-50 rounded-xl border-2 border-purple-200">
-                        <p class="text-lg text-purple-900 font-bold mb-2">
-                            🎭 The Magic of AI Collaboration
-                        </p>
-                        <p class="text-gray-700">
-                            This entire project demonstrates how AI can serve as a creative partner, generating ideas, 
-                            visuals, and code that work together harmoniously. The AI tools didn't just create isolated 
-                            assets—they contributed to a unified brand vision where every element, from the color scheme 
-                            to the product names, tells the same whimsical story. The result is a cohesive, immersive 
-                            experience that feels authentically "Wonderland" while maintaining modern web design standards.
-                        </p>
-                    </div>
                 </div>
+                </div>
+                    
+                    <div class="mt-12 p-8 bg-teal-50 rounded-lg border-2 border-teal-300">
+                        <p class="text-lg text-teal-900 font-semibold mb-3 text-center">
+                            The Magic of the Experience
+                        </p>
+                        <p class="text-gray-800 text-center leading-relaxed">
+                            Wonderland Brew is more than a place to get coffee — it’s a place to get inspired. It’s where imagination and warmth meet, where each visit feels like stepping through the looking glass into a world that’s charming, curious, and a little bit mad — in the best way.
+                        </p>
+                </div>
+            </div>
             </div>
         </section>
 
         <!-- Visit / CTA Section -->
-        <section id="visit" class="py-20 px-4 md:px-8">
+        <section id="visit" class="py-24 md:py-32 px-6 md:px-12">
             <div class="max-w-4xl mx-auto text-center">
-                <h2 class="font-whimsical text-4xl md:text-5xl mb-6 text-purple-900">
+                <h2 class="font-whimsical text-4xl md:text-5xl mb-6 text-vintage-blue tracking-tight">
                     Ready to Fall Down the Rabbit Hole?
                 </h2>
-                <p class="text-xl text-gray-700 mb-10 font-handwriting text-2xl">
-                    Visit us for a cup of wonder
-                </p>
-                <div class="bg-white rounded-2xl p-8 shadow-xl">
-                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                <div class="bg-white rounded-xl p-10 md:p-14 vintage-border border-2 border-teal-300">
+                    <div class="grid md:grid-cols-2 gap-12 text-left mb-10">
                         <div>
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-4">📍 Location</h3>
-                            <p class="text-gray-700 text-lg mb-2">123 Wonderland Lane</p>
-                            <p class="text-gray-700 text-lg">Cheshire, Wonderland 12345</p>
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-6">Location</h3>
+                            <p class="text-gray-800 text-lg mb-2">123 Wonderland Lane</p>
+                            <p class="text-gray-800 text-lg">Cheshire, Wonderland 12345</p>
                         </div>
                         <div>
-                            <h3 class="font-whimsical text-2xl text-purple-900 mb-4">🕐 Hours</h3>
-                            <p class="text-gray-700 text-lg mb-2">Monday - Friday: 7am - 8pm</p>
-                            <p class="text-gray-700 text-lg">Saturday - Sunday: 8am - 9pm</p>
+                            <h3 class="font-whimsical text-2xl text-vintage-blue mb-6">Hours</h3>
+                            <p class="text-gray-800 text-lg mb-2">Monday - Friday: 7am - 8pm</p>
+                            <p class="text-gray-800 text-lg">Saturday - Sunday: 8am - 9pm</p>
                         </div>
                     </div>
-                    <a href="tel:+1234567890" class="inline-block mt-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-full text-xl font-bold shadow-xl hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300">
-                        Call Us for Reservations
+                    <a href="tel:+1234567890" class="inline-block bg-gradient-to-r from-teal-700 to-blue-700 text-white px-12 py-4 rounded-full text-lg font-semibold shadow-xl hover:from-teal-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 tracking-wide border-2 border-teal-400">
+                        Call for Reservations
                     </a>
                 </div>
             </div>
@@ -341,21 +417,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gradient-to-r from-purple-900 via-pink-800 to-indigo-900 text-white py-12 px-4">
+    <footer class="vintage-blue text-white py-16 px-6 md:px-12">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-8">
-                <h3 class="font-whimsical text-3xl mb-4">Wonderland Brew</h3>
-                <p class="font-handwriting text-2xl mb-6">Curiouser & Curiouser Coffee</p>
-                <div class="flex justify-center space-x-6 text-3xl">
-                    <a href="#" class="hover:text-yellow-300 transition">📸</a>
-                    <a href="#" class="hover:text-yellow-300 transition">📘</a>
-                    <a href="#" class="hover:text-yellow-300 transition">🐦</a>
-                    <a href="#" class="hover:text-yellow-300 transition">📧</a>
+            <div class="text-center mb-12">
+                <h3 class="font-whimsical text-3xl mb-4 tracking-tight">Wonderland Brew</h3>
+                <p class="font-elegant text-xl text-emerald-200 mb-8">Curiouser & Curiouser Coffee</p>
+                <div class="flex justify-center space-x-8 text-2xl">
+                    <a href="#" class="hover:text-emerald-300 transition-colors duration-300">📸</a>
+                    <a href="#" class="hover:text-emerald-300 transition-colors duration-300">📘</a>
+                    <a href="#" class="hover:text-emerald-300 transition-colors duration-300">🐦</a>
+                    <a href="#" class="hover:text-emerald-300 transition-colors duration-300">📧</a>
                 </div>
             </div>
-            <div class="border-t border-white/20 pt-8 text-center">
-                <p class="text-lg mb-2">© 2025 Wonderland Brew. All Rights Reserved.</p>
-                <p class="text-sm opacity-75">Powered by AI imagination and real coffee magic ✨</p>
+            <div class="border-t border-teal-600/30 pt-8 text-center">
+                <p class="text-emerald-100 mb-2">© 2025 Wonderland Brew. All Rights Reserved.</p>
+                <p class="text-sm text-emerald-200/80">Powered by AI imagination and real coffee magic</p>
             </div>
         </div>
     </footer>
@@ -369,7 +445,7 @@
         
         const nextBtn = document.getElementById('next-btn');
         const prevBtn = document.getElementById('prev-btn');
-        
+
         function showSlide(index) {
             if (index >= totalSlides) {
                 currentSlide = 0;
@@ -380,19 +456,19 @@
             }
             slider.style.transform = `translateX(-${currentSlide * 100}%)`;
         }
-        
+
         nextBtn.addEventListener('click', () => {
             showSlide(currentSlide + 1);
         });
-        
+
         prevBtn.addEventListener('click', () => {
             showSlide(currentSlide - 1);
         });
-        
+
         // Auto-play slider
         setInterval(() => {
             showSlide(currentSlide + 1);
-        }, 5000);
+        }, 6000);
         
         // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
